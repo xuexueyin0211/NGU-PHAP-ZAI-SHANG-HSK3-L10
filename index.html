@@ -130,6 +130,8 @@ h1 { margin: 0 0 6px; color: var(--pink-800); font-size: clamp(22px, 4.5vw, 30px
     <ul class="review" id="review"></ul>
     <div class="row"><button class="btn" id="againBtn">Chơi lại</button></div>
   </section>
+<!-- © 学赢中文 Xueying Zhongwen · XY-NGU-PHAP-ZAI-SHANG-HSK3-L10 · All rights reserved -->
+<div class="xy-foot" style="max-width:760px;margin:18px auto 24px;padding:0 16px;text-align:center;font-size:12px;line-height:1.5;color:#9b7a8d">© 学赢中文 Xueying Zhongwen · Bảo lưu mọi quyền. Không sao chép, chỉnh sửa hay đăng lại khi chưa được phép.</div>
 </div>
 
 <script>
@@ -220,7 +222,5 @@ $('resetBtn').onclick = () => { poolTiles = shuffle(poolTiles.concat(answerTiles
 $('nextBtn').onclick = () => { if (idx === QUESTIONS.length - 1) finish(); else { idx++; load(); } };
 $('againBtn').onclick = () => { idx = 0; results = []; show('play'); load(); };
 </script>
-<!-- © 学赢中文 Xueying Zhongwen · XY-NGU-PHAP-ZAI-SHANG-HSK3-L10 · All rights reserved -->
-<div class="xy-foot" style="max-width:760px;margin:18px auto 24px;padding:0 16px;text-align:center;font-size:12px;line-height:1.5;color:#9b7a8d">© 学赢中文 Xueying Zhongwen · Bảo lưu mọi quyền. Không sao chép, chỉnh sửa hay đăng lại khi chưa được phép.</div>
 </body>
 </html>
