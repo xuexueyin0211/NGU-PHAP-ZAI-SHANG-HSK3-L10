@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sắp xếp câu - Cấu trúc 在…上/中/下 · HSK3 Bài 10 | 学赢中文 Xueying Zhongwen</title>
+<style>
+:root {
+  --ink: #3b1230; --ink-soft: #6b4a5c;
+  --pink-50: #fff7fb; --pink-100: #fdf2f8; --pink-200: #fbcfe8; --pink-300: #f9a8d4;
+  --pink-600: #db2777; --pink-700: #be185d; --pink-800: #9d174d;
+  --ok: #15803d; --ok-bg: #dcfce7; --bad: #be123c; --bad-bg: #ffe4e6;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  font-family: "Be Vietnam Pro", "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+  color: var(--ink); font-size: 15px;
+  background:
+    radial-gradient(ellipse 65% 40% at 85% 8%, rgba(254,243,199,.55), transparent 60%),
+    radial-gradient(ellipse 50% 35% at 8% 90%, rgba(251,207,232,.5), transparent 55%),
+    linear-gradient(180deg, #fffaf5, #fdf2f8);
+  min-height: 100vh; display: flex; justify-content: center; padding: 16px 12px 40px;
+}
+.hz { font-family: "STKaiti", "KaiTi", "Kaiti SC", "楷体", "Noto Serif SC", serif; }
+.app { width: min(680px, 100%); }
+.brand { display: flex; align-items: center; justify-content: center; gap: 8px; color: var(--pink-800); font-weight: 800; margin-bottom: 10px; letter-spacing: .02em; }
+.brand .hz { font-size: 26px; }
+.card {
+  background: linear-gradient(165deg, rgba(255,251,245,.95), rgba(253,242,248,.92));
+  border: 1.5px solid rgba(249,168,212,.8); border-radius: 22px; padding: 18px 16px 20px;
+  box-shadow: 0 12px 28px rgba(244,114,182,.16), inset 0 1px 0 rgba(255,255,255,.9);
+}
+.kicker { color: var(--pink-600); font-weight: 800; font-size: 12px; letter-spacing: .05em; text-transform: uppercase; margin: 0 0 4px; text-align: center; }
+h1 { margin: 0 0 6px; color: var(--pink-800); font-size: clamp(22px, 4.5vw, 30px); text-align: center; }
+.lead { color: var(--ink-soft); text-align: center; margin: 0 0 12px; }
+.rule { background: #fff; border: 1.5px dashed var(--pink-300); border-radius: 14px; padding: 10px 14px; margin: 12px 0; line-height: 1.7; }
+.rule b { color: var(--pink-700); }
+.rule .hz { font-size: 30px; }
+.btn {
+  appearance: none; border: none; cursor: pointer; font: inherit; font-weight: 800; color: #fff;
+  background: linear-gradient(180deg, #f472b6, #db2777); border-radius: 14px; padding: 12px 22px;
+  box-shadow: 0 6px 14px rgba(219,39,119,.28); transition: transform .12s, box-shadow .12s;
+}
+.btn:hover { transform: translateY(-1px); box-shadow: 0 9px 18px rgba(219,39,119,.32); }
+.btn.ghost { background: #fff; color: var(--pink-700); border: 1.5px solid var(--pink-300); box-shadow: none; }
+.center { text-align: center; }
+.progress { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.bar { flex: 1; height: 10px; border-radius: 99px; background: var(--pink-200); overflow: hidden; }
+.bar > i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #fcd34d, #f472b6); transition: width .35s; }
+.count { font-weight: 800; color: var(--pink-800); white-space: nowrap; }
+.meaning { text-align: center; font-weight: 700; color: var(--pink-800); font-size: 17px; margin: 4px 0 2px; }
+.sub { text-align: center; color: var(--ink-soft); font-size: 13.5px; margin-bottom: 10px; min-height: 20px; }
+.answer {
+  min-height: 92px; background: #fff; border: 2px dashed var(--pink-300); border-radius: 16px;
+  padding: 10px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; transition: background .2s, border-color .2s;
+}
+.answer.ok { background: var(--ok-bg); border: 2px solid #4ade80; }
+.answer.bad { background: var(--bad-bg); border: 2px solid #fb7185; }
+.answer .ph { color: #c9a3b8; font-size: 14px; }
+.pool { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; min-height: 56px; }
+.tile {
+  appearance: none; font-family: "STKaiti", "KaiTi", "Kaiti SC", "楷体", "Noto Serif SC", serif; font-size: 40px; line-height: 1.1;
+  min-width: 68px; min-height: 68px; padding: 10px 16px; cursor: pointer; color: var(--pink-800);
+  background: linear-gradient(180deg, #fffefb, #ffe4f1); border: 1.5px solid var(--pink-300); border-radius: 14px;
+  box-shadow: 0 4px 10px rgba(244,114,182,.18); transition: transform .12s, box-shadow .12s;
+}
+.tile:hover { transform: translateY(-2px); box-shadow: 0 7px 14px rgba(244,114,182,.26); }
+.tile:disabled { cursor: default; transform: none; }
+.tile.pop { animation: pop .25s ease; }
+@keyframes pop { 0% { transform: scale(.8); } 70% { transform: scale(1.08); } 100% { transform: scale(1); } }
+.feedback { margin-top: 14px; border-radius: 14px; padding: 12px 14px; line-height: 1.65; }
+.feedback.ok { background: var(--ok-bg); color: var(--ok); }
+.feedback.bad { background: var(--bad-bg); color: var(--bad); }
+.feedback .hz { font-size: 38px; line-height: 1.3; color: var(--ink); }
+.feedback .py { color: var(--ink-soft); font-size: 14px; }
+.feedback .note { color: var(--ink); font-size: 14px; margin-top: 4px; }
+.row { display: flex; gap: 10px; justify-content: center; margin-top: 16px; flex-wrap: wrap; }
+.score { font-size: 44px; font-weight: 800; color: var(--pink-700); text-align: center; margin: 4px 0; }
+.review { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 8px; }
+.review li { background: #fff; border: 1.5px solid var(--pink-200); border-radius: 12px; padding: 8px 12px; display: flex; gap: 10px; align-items: center; }
+.review li.ok { border-color: #86efac; } .review li.bad { border-color: #fda4af; }
+.review .mk { font-size: 18px; width: 24px; text-align: center; }
+.review .hz { font-size: 30px; }
+.review small { display: block; color: var(--ink-soft); }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="brand"><span class="hz">学赢中文</span><span>Xueying Zhongwen</span></div>
+
+  <!-- Giới thiệu -->
+  <section class="card" id="intro">
+    <p class="kicker">Ngữ pháp · Cấu trúc 在…上/中/下 · HSK3 Bài 10</p>
+    <h1>Sắp xếp câu với cấu trúc 在…上/中/下 <span class="hz" style="font-size:1.3em">在…上 / 中 / 下</span></h1>
+    <p class="lead">Chạm vào các từ theo đúng thứ tự để xếp thành câu hoàn chỉnh. Xếp xong hệ thống sẽ chấm ngay.</p>
+    <div class="rule">
+      <b>Cấu trúc:</b><br>
+      <span class="hz">在</span> + danh từ + <span class="hz">上/中/下</span>，+ mệnh đề chính<br>
+      <span class="hz">在…上</span>: về mặt, trong lĩnh vực &nbsp;|&nbsp; <span class="hz">在…中</span>: trong quá trình &nbsp;|&nbsp; <span class="hz">在…下</span>: dưới điều kiện, sự giúp đỡ<br>
+      Danh từ ở giữa thường là danh từ trừu tượng hoặc chỉ sự việc.<br>
+      <b>Ví dụ:</b> <span class="hz">在比赛中，他得分最高。</span> - Trong trận đấu, cậu ấy ghi điểm cao nhất.
+    </div>
+    <div class="center"><button class="btn" id="startBtn">Bắt đầu (7 câu)</button></div>
+  </section>
+
+  <!-- Chơi -->
+  <section class="card" id="play" hidden>
+    <div class="progress"><div class="bar"><i id="barFill"></i></div><div class="count" id="count">1/7</div></div>
+    <div class="meaning" id="meaning"></div>
+    <div class="sub" id="sub"></div>
+    <div class="answer" id="answer" aria-live="polite"></div>
+    <div class="pool" id="pool"></div>
+    <div class="feedback" id="feedback" hidden></div>
+    <div class="row">
+      <button class="btn ghost" id="resetBtn">Xếp lại</button>
+      <button class="btn" id="nextBtn" hidden>Câu tiếp theo</button>
+    </div>
+  </section>
+
+  <!-- Kết quả -->
+  <section class="card" id="result" hidden>
+    <p class="kicker">Kết quả</p>
+    <div class="score" id="score"></div>
+    <p class="lead" id="comment"></p>
+    <ul class="review" id="review"></ul>
+    <div class="row"><button class="btn" id="againBtn">Chơi lại</button></div>
+  </section>
+</div>
+
+<script>
+const QUESTIONS = [
+  {"tokens": ["在", "学习", "上", "，", "遇到", "什么", "问题", "都", "可以", "问", "我", "。"], "py": "Zài xuéxí shang, yùdào shénme wèntí dōu kěyǐ wèn wǒ.", "vi": "Trong việc học, gặp vấn đề gì đều có thể hỏi tôi.", "note": "在…上: về mặt, trong lĩnh vực."},
+  {"tokens": ["在", "比赛", "中", "，", "他", "得分", "最高", "。"], "py": "Zài bǐsài zhōng, tā défēn zuì gāo.", "vi": "Trong trận đấu, cậu ấy ghi điểm cao nhất.", "note": "在…中: trong quá trình."},
+  {"tokens": ["在", "老师", "的", "帮助", "下", "，", "我的成绩", "提高", "很", "快", "。"], "py": "Zài lǎoshī de bāngzhù xià, wǒ de chéngjì tígāo hěn kuài.", "vi": "Dưới sự giúp đỡ của cô giáo, thành tích của tôi tiến bộ rất nhanh.", "note": "在…的帮助下: dưới sự giúp đỡ của."},
+  {"tokens": ["在", "工作", "中", "，", "我们", "要", "互相", "帮助", "。"], "py": "Zài gōngzuò zhōng, wǒmen yào hùxiāng bāngzhù.", "vi": "Trong công việc, chúng ta cần giúp đỡ lẫn nhau.", "note": "Cụm 在…中 đứng đầu câu, sau đó là dấu phẩy."},
+  {"tokens": ["在", "朋友", "的", "帮助", "下", "，", "他", "找到", "了", "工作", "。"], "py": "Zài péngyou de bāngzhù xià, tā zhǎodào le gōngzuò.", "vi": "Nhờ bạn bè giúp đỡ, anh ấy đã tìm được việc.", "note": "在…下 chỉ điều kiện, sự giúp đỡ."},
+  {"tokens": ["在", "生活", "上", "，", "妈妈", "很", "照顾", "我", "。"], "py": "Zài shēnghuó shang, māma hěn zhàogù wǒ.", "vi": "Về mặt sinh hoạt, mẹ rất chăm sóc tôi.", "note": "在…上 dùng với danh từ trừu tượng."},
+  {"tokens": ["在", "练习", "中", "，", "我", "发现", "了", "很多", "问题", "。"], "py": "Zài liànxí zhōng, wǒ fāxiàn le hěn duō wèntí.", "vi": "Trong quá trình luyện tập, tôi phát hiện nhiều vấn đề.", "note": "在…中: trong quá trình luyện tập."}
+];
+
+const $ = id => document.getElementById(id);
+const sections = { intro: $('intro'), play: $('play'), result: $('result') };
+let idx = 0, answerTiles = [], poolTiles = [], locked = false, results = [];
+
+function show(name) { for (const k in sections) sections[k].hidden = k !== name; }
+function shuffle(a) {
+  const r = a.slice();
+  for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; }
+  return r;
+}
+function load() {
+  const q = QUESTIONS[idx];
+  locked = false;
+  const tiles = q.tokens.map((t, i) => ({ id: i, t }));
+  let sh = shuffle(tiles);
+  while (sh.map(x => x.t).join('') === q.tokens.join('')) sh = shuffle(tiles);
+  poolTiles = sh; answerTiles = [];
+  $('count').textContent = (idx + 1) + '/' + QUESTIONS.length;
+  $('barFill').style.width = (idx / QUESTIONS.length * 100) + '%';
+  $('meaning').textContent = q.vi;
+  $('sub').textContent = 'Chạm vào từ để xếp câu. Chạm lại từ trong khung để bỏ ra.';
+  $('feedback').hidden = true; $('nextBtn').hidden = true; $('resetBtn').hidden = false;
+  render();
+}
+function render() {
+  const ans = $('answer'), pool = $('pool');
+  ans.className = 'answer';
+  ans.innerHTML = answerTiles.length ? '' : '<span class="ph">Câu của bạn sẽ hiện ở đây</span>';
+  answerTiles.forEach(o => ans.appendChild(makeTile(o, 'ans')));
+  pool.innerHTML = '';
+  poolTiles.forEach(o => pool.appendChild(makeTile(o, 'pool')));
+}
+function makeTile(o, from) {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'tile pop'; b.textContent = o.t; b.disabled = locked;
+  b.addEventListener('click', () => move(o, from));
+  return b;
+}
+function move(o, from) {
+  if (locked) return;
+  if (from === 'pool') { poolTiles = poolTiles.filter(x => x !== o); answerTiles.push(o); }
+  else { answerTiles = answerTiles.filter(x => x !== o); poolTiles.push(o); }
+  render();
+  if (!poolTiles.length) grade();
+}
+function grade() {
+  locked = true;
+  const q = QUESTIONS[idx];
+  const mine = answerTiles.map(x => x.t).join('');
+  const ok = mine === q.tokens.join('') || (q.alts || []).some(a => a.join('') === mine);
+  results.push({ q, ok, mine });
+  render();
+  $('answer').classList.add(ok ? 'ok' : 'bad');
+  const fb = $('feedback');
+  fb.className = 'feedback ' + (ok ? 'ok' : 'bad'); fb.hidden = false;
+  fb.innerHTML = (ok ? '<b>✔ Chính xác!</b>' : '<b>✘ Chưa đúng.</b> Đáp án:') +
+    '<div class="hz">' + q.tokens.join('') + '</div><div class="py">' + q.py + '</div><div class="note">' + q.note + '</div>';
+  $('resetBtn').hidden = true;
+  const last = idx === QUESTIONS.length - 1;
+  $('nextBtn').textContent = last ? 'Xem kết quả' : 'Câu tiếp theo';
+  $('nextBtn').hidden = false;
+  $('barFill').style.width = ((idx + 1) / QUESTIONS.length * 100) + '%';
+}
+function finish() {
+  const n = results.filter(r => r.ok).length;
+  $('score').textContent = n + '/' + QUESTIONS.length;
+  $('comment').textContent = n === QUESTIONS.length ? 'Xuất sắc! Bạn nắm vững cấu trúc 在…上/中/下 rồi!' : n >= 5 ? 'Rất tốt! Xem lại các câu sai bên dưới nhé.' : 'Cố lên! Hãy xem lại cấu trúc ở trên và chơi lại nhé.';
+  $('review').innerHTML = results.map(r =>
+    '<li class="' + (r.ok ? 'ok' : 'bad') + '"><span class="mk">' + (r.ok ? '✔' : '✘') + '</span><div><span class="hz">' + r.q.tokens.join('') + '</span><small>' + r.q.vi +
+    (r.ok ? '' : ' · Bạn xếp: ' + r.mine) + '</small></div></li>').join('');
+  show('result');
+}
+$('startBtn').onclick = () => { idx = 0; results = []; show('play'); load(); };
+$('resetBtn').onclick = () => { poolTiles = shuffle(poolTiles.concat(answerTiles)); answerTiles = []; render(); };
+$('nextBtn').onclick = () => { if (idx === QUESTIONS.length - 1) finish(); else { idx++; load(); } };
+$('againBtn').onclick = () => { idx = 0; results = []; show('play'); load(); };
+</script>
+</body>
+</html>
